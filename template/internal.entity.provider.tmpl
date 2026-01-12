@@ -1,0 +1,11 @@
+package entity
+
+import (
+    "{{.ProjectName}}/app/{{.AppName}}/internal/entity/gen"
+    "gorm.io/gorm"
+)
+
+func InjectDB(db *gorm.DB) *gen.Query {
+    gen.SetDefault(db)
+    return gen.Q
+}

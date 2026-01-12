@@ -1,0 +1,44 @@
+//go:generate mockgen -source={{.ModuleName}}.go -destination=./mocks/{{.ModuleName}}_mock.go -package=mocks
+package {{.PackageName}}
+
+import (
+	"{{.ProjectName}}/app/{{.AppName}}/internal/entity/dto"
+	"{{.ProjectName}}/app/{{.AppName}}/internal/entity/gen"
+	"{{.ProjectName}}/app/{{.AppName}}/internal/entity/model"
+	"{{.ProjectName}}/pkg/anno"
+	"context"
+
+	"github.com/google/wire"
+	"github.com/redis/go-redis/v9"
+	"gorm.io/gorm"
+)
+
+type (
+	{{.ModuleName|title}}Repo interface {
+		anno.ICRUDRepo[*model.{{.TableName|title}}]
+		anno.Component
+		List(ctx context.Context, search dto.Query{{.TableName|title}}Cond) ([]*model.{{.TableName|title}}, int64, error)
+	}
+	custom{{.TableName|title}} struct {
+		anno.CRUDRepo[*model.{{.TableName|title}}]
+		q *gen.Query
+	}
+)
+func (d *custom{{.TableName|title}}) Provider() wire.ProviderSet {
+	return wire.NewSet(New{{.ModuleName|title}})
+}
+func New{{.ModuleName|title}}(query *gen.Query, db *gorm.DB, client *redis.Client) {{.TableName|title}}Repo {
+	return &custom{{.TableName|title}}{
+		CRUDRepo: anno.CRUDRepo[*model.{{.TableName|title}}]{
+			Repo: anno.Repo{
+				DB:    db,
+				Redis: client,
+			},
+			IDField: "id",
+		},
+		q: query,
+	}
+}
+func (d *custom{{.TableName|title}}) List(ctx context.Context, search dto.Query{{.TableName|title}}Cond) ([]*model.{{.TableName|title}}, int64, error) {
+	return d.q.{{.TableName|title}}.WithContext(ctx).FindByPage((search.Page-1)*search.Size, search.Size)
+}

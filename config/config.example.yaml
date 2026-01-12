@@ -1,0 +1,41 @@
+app:
+  name: "ComeGO"
+  version: "1.0.0"
+  # dev/stage/prod, 目前仅区分是否dev
+  env: "dev"
+server:
+  port: 8080
+  prefix: "/"
+  read_timeout: 30s
+  write_timeout: 30s
+database:
+  # mysql/postgres
+  driver: "postgres"
+  # mysql的dsn: root@localhost:3306/dbname?charset=utf8mb4&parseTime=True&loc=Local"
+  dsn: "host=127.0.0.1 user=postgres password=postgres dbname=postgres port=5432 sslmode=disable TimeZone=Asia/Shanghai"
+  max_open_conns: 100
+  max_idle_conns: 20
+  conn_max_lifetime: 300s
+log:
+  # debug/info/warn/error/fatal/panic
+  level: "debug"
+  dir: "./logs"
+  # 以 MB 为单位
+  max_size: 100
+  # 最大保存天数
+  max_backups: 7
+  # 最大保存文件数
+  max_age: 30
+  # 是否压缩
+  compress: true
+redis:
+  # redis 地址
+  addr: "localhost:6379"
+  # 密码
+  password: ""
+  #  db
+  db: 2
+jwt:
+  secret: HelloComeGO
+  expire: 6h
+  issuer: "ComeGO API"

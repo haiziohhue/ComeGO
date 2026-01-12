@@ -1,0 +1,24 @@
+Project: ComeGO
+App: api
+package: system
+prefix: sys
+dsn: "host=localhost user=postgres password=postgres dbname=postgres port=5432 sslmode=disable TimeZone=Asia/Shanghai"
+dsnType: postgres
+model:
+  system:
+    - Model: userBind
+      Desc: 用户绑定
+      RoleKey: admin
+      Table: SysUserBind
+    - Model: DeviceConfig
+      Desc: 手表设备配置
+      RoleKey: admin
+      Table: SysDeviceConfig
+#  - Model: SleepReport
+#    Desc: 睡眠报告
+#    RoleKey: admin
+#    Table: XmSleepReport
+#  - Model: WarningLog
+#    Desc: 设备预警日志
+#    RoleKey: admin
+#    Table: XmWarningLog

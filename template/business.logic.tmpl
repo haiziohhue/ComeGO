@@ -1,0 +1,52 @@
+package {{.PackageName}}
+
+import (
+	"{{.ProjectName}}/app/{{.AppName}}/internal/entity/dto"
+	"{{.ProjectName}}/app/{{.AppName}}/internal/entity/model"
+	"{{.ProjectName}}/app/{{.AppName}}/internal/repo/{{.PackageName}}"
+	"{{.ProjectName}}/pkg/anno"
+	"{{.ProjectName}}/pkg/def"
+	"context"
+
+	"github.com/google/wire"
+)
+
+func New{{.ModuleName|title}}Logic(repo {{.PackageName}}.{{.ModuleName|title}}Repo) {{.ModuleName|title}}Logic {
+	logic := &custom{{.ModuleName|title}}{
+		CRUDLogic: anno.CRUDLogic[*model.{{.TableName|title}}]{
+			Repo: repo,
+		},
+		repo: repo,
+	}
+	return logic
+}
+
+type (
+	{{.ModuleName|title}}Logic interface {
+		anno.ICRUDLogic[*model.{{.TableName|title}}]
+		GetList(ctx context.Context, req dto.Query{{.TableName|title}}Cond) (*def.ListData[model.{{.TableName|title}}], error)
+	}
+	custom{{.ModuleName|title}} struct {
+		anno.CRUDLogic[*model.{{.TableName|title}}]
+		repo {{.PackageName}}.{{.ModuleName|title}}Repo
+	}
+)
+
+func (srv *custom{{.ModuleName|title}}) Provider() wire.ProviderSet {
+	return wire.NewSet(New{{.ModuleName|title}}Logic)
+}
+func (srv *custom{{.ModuleName|title}}) GetList(ctx context.Context, req dto.Query{{.TableName|title}}Cond) (*def.ListData[model.{{.TableName|title}}], error) {
+	list, i, err := srv.repo.List(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	// 将指针切片转换为值切片
+	rows := make([]model.{{.TableName|title}}, len(list))
+	for i, item := range list {
+		rows[i] = *item
+	}
+	return &def.ListData[model.{{.TableName|title}}]{
+		Total: i,
+		Row:   rows,
+	}, nil
+}

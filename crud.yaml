@@ -1,0 +1,26 @@
+Project: ComeGO
+App: api
+dsn: "host=localhost user=postgres password=postgres dbname=postgres port=5432 sslmode=disable TimeZone=Asia/Shanghai"
+dsnType: postgres
+package:
+  system:
+    Prefix: sys
+    Model:
+      - FileName: user
+        Desc: 用户
+        Table: User
+      - FileName: role
+        Desc: 角色
+        Table: Role
+      - FileName: setting
+        Desc: 设定
+        Table: Setting
+  blog:
+    Prefix: blog
+    Model: 
+      - FileName: article
+        Desc: 文章
+        Table: Article
+      - FileName: comment
+        Desc: 评论
+        Table: Comment

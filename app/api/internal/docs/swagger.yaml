@@ -1,0 +1,729 @@
+basePath: /
+definitions:
+  def.ListData-model_Article:
+    properties:
+      row:
+        items:
+          $ref: '#/definitions/model.Article'
+        type: array
+      total:
+        type: integer
+    type: object
+  def.ListData-model_Comment:
+    properties:
+      row:
+        items:
+          $ref: '#/definitions/model.Comment'
+        type: array
+      total:
+        type: integer
+    type: object
+  def.ListData-model_Role:
+    properties:
+      row:
+        items:
+          $ref: '#/definitions/model.Role'
+        type: array
+      total:
+        type: integer
+    type: object
+  def.ListData-model_Setting:
+    properties:
+      row:
+        items:
+          $ref: '#/definitions/model.Setting'
+        type: array
+      total:
+        type: integer
+    type: object
+  def.ListData-model_User:
+    properties:
+      row:
+        items:
+          $ref: '#/definitions/model.User'
+        type: array
+      total:
+        type: integer
+    type: object
+  def.ListResp-model_Article:
+    properties:
+      code:
+        type: integer
+      data:
+        $ref: '#/definitions/def.ListData-model_Article'
+      msg:
+        type: string
+    type: object
+  def.ListResp-model_Comment:
+    properties:
+      code:
+        type: integer
+      data:
+        $ref: '#/definitions/def.ListData-model_Comment'
+      msg:
+        type: string
+    type: object
+  def.ListResp-model_Role:
+    properties:
+      code:
+        type: integer
+      data:
+        $ref: '#/definitions/def.ListData-model_Role'
+      msg:
+        type: string
+    type: object
+  def.ListResp-model_Setting:
+    properties:
+      code:
+        type: integer
+      data:
+        $ref: '#/definitions/def.ListData-model_Setting'
+      msg:
+        type: string
+    type: object
+  def.ListResp-model_User:
+    properties:
+      code:
+        type: integer
+      data:
+        $ref: '#/definitions/def.ListData-model_User'
+      msg:
+        type: string
+    type: object
+  def.Response-any:
+    properties:
+      code:
+        type: integer
+      data: {}
+      msg:
+        type: string
+    type: object
+  def.Response-int32:
+    properties:
+      code:
+        type: integer
+      data:
+        type: integer
+      msg:
+        type: string
+    type: object
+  def.Response-model_Article:
+    properties:
+      code:
+        type: integer
+      data:
+        $ref: '#/definitions/model.Article'
+      msg:
+        type: string
+    type: object
+  def.Response-model_Comment:
+    properties:
+      code:
+        type: integer
+      data:
+        $ref: '#/definitions/model.Comment'
+      msg:
+        type: string
+    type: object
+  def.Response-model_Role:
+    properties:
+      code:
+        type: integer
+      data:
+        $ref: '#/definitions/model.Role'
+      msg:
+        type: string
+    type: object
+  def.Response-model_Setting:
+    properties:
+      code:
+        type: integer
+      data:
+        $ref: '#/definitions/model.Setting'
+      msg:
+        type: string
+    type: object
+  def.Response-model_User:
+    properties:
+      code:
+        type: integer
+      data:
+        $ref: '#/definitions/model.User'
+      msg:
+        type: string
+    type: object
+  model.Article:
+    properties:
+      authorId:
+        type: integer
+      content:
+        type: string
+      createdAt:
+        type: string
+      id:
+        type: integer
+      status:
+        type: string
+      title:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  model.Comment:
+    properties:
+      articleId:
+        type: integer
+      content:
+        type: string
+      createdAt:
+        type: string
+      id:
+        type: integer
+      userId:
+        type: integer
+    type: object
+  model.Role:
+    properties:
+      createdAt:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  model.Setting:
+    properties:
+      createdAt:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      key:
+        type: string
+      updatedAt:
+        type: string
+      value:
+        type: string
+    type: object
+  model.User:
+    properties:
+      createdAt:
+        type: string
+      email:
+        type: string
+      id:
+        type: integer
+      isActive:
+        type: boolean
+      password:
+        type: string
+      roleId:
+        type: integer
+      updatedAt:
+        type: string
+      username:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: api API
+  title: api API
+  version: "0.1"
+paths:
+  /blog/Article:
+    get:
+      description: 获取列表
+      parameters:
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: size
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/def.ListResp-model_Article'
+      summary: 获取列表
+      tags:
+      - Article
+    post:
+      description: 创建
+      parameters:
+      - description: model.Article
+        in: body
+        name: article
+        required: true
+        schema:
+          $ref: '#/definitions/model.Article'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/def.Response-int32'
+      summary: 创建
+      tags:
+      - Article
+  /blog/Article/:id:
+    delete:
+      consumes:
+      - application/json
+      description: 删除
+      parameters:
+      - description: Article ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/def.Response-any'
+      security:
+      - ApiKeyAuth: []
+      summary: 删除
+      tags:
+      - Article
+    get:
+      description: 获取详情
+      parameters:
+      - description: Article ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/def.Response-model_Article'
+      summary: 获取详情
+      tags:
+      - Article
+    put:
+      description: 更新数据
+      parameters:
+      - description: Article ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: model.Article
+        in: body
+        name: article
+        required: true
+        schema:
+          $ref: '#/definitions/model.Article'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/def.Response-any'
+      summary: 更新数据
+      tags:
+      - Article
+  /blog/Comment:
+    get:
+      description: 获取列表
+      parameters:
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: size
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/def.ListResp-model_Comment'
+      summary: 获取列表
+      tags:
+      - Comment
+    post:
+      description: 创建
+      parameters:
+      - description: model.Comment
+        in: body
+        name: comment
+        required: true
+        schema:
+          $ref: '#/definitions/model.Comment'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/def.Response-int32'
+      summary: 创建
+      tags:
+      - Comment
+  /blog/Comment/:id:
+    delete:
+      consumes:
+      - application/json
+      description: 删除
+      parameters:
+      - description: Comment ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/def.Response-any'
+      security:
+      - ApiKeyAuth: []
+      summary: 删除
+      tags:
+      - Comment
+    get:
+      description: 获取详情
+      parameters:
+      - description: Comment ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/def.Response-model_Comment'
+      summary: 获取详情
+      tags:
+      - Comment
+    put:
+      description: 更新数据
+      parameters:
+      - description: Comment ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: model.Comment
+        in: body
+        name: comment
+        required: true
+        schema:
+          $ref: '#/definitions/model.Comment'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/def.Response-any'
+      summary: 更新数据
+      tags:
+      - Comment
+  /sys/Role:
+    get:
+      description: 获取列表
+      parameters:
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: size
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/def.ListResp-model_Role'
+      summary: 获取列表
+      tags:
+      - Role
+    post:
+      description: 创建
+      parameters:
+      - description: model.Role
+        in: body
+        name: role
+        required: true
+        schema:
+          $ref: '#/definitions/model.Role'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/def.Response-int32'
+      summary: 创建
+      tags:
+      - Role
+  /sys/Role/:id:
+    delete:
+      consumes:
+      - application/json
+      description: 删除
+      parameters:
+      - description: Role ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/def.Response-any'
+      security:
+      - ApiKeyAuth: []
+      summary: 删除
+      tags:
+      - Role
+    get:
+      description: 获取详情
+      parameters:
+      - description: Role ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/def.Response-model_Role'
+      summary: 获取详情
+      tags:
+      - Role
+    put:
+      description: 更新数据
+      parameters:
+      - description: Role ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: model.Role
+        in: body
+        name: role
+        required: true
+        schema:
+          $ref: '#/definitions/model.Role'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/def.Response-any'
+      summary: 更新数据
+      tags:
+      - Role
+  /sys/Setting:
+    get:
+      description: 获取列表
+      parameters:
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: size
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/def.ListResp-model_Setting'
+      summary: 获取列表
+      tags:
+      - Setting
+    post:
+      description: 创建
+      parameters:
+      - description: model.Setting
+        in: body
+        name: setting
+        required: true
+        schema:
+          $ref: '#/definitions/model.Setting'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/def.Response-int32'
+      summary: 创建
+      tags:
+      - Setting
+  /sys/Setting/:id:
+    delete:
+      consumes:
+      - application/json
+      description: 删除
+      parameters:
+      - description: Setting ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/def.Response-any'
+      security:
+      - ApiKeyAuth: []
+      summary: 删除
+      tags:
+      - Setting
+    get:
+      description: 获取详情
+      parameters:
+      - description: Setting ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/def.Response-model_Setting'
+      summary: 获取详情
+      tags:
+      - Setting
+    put:
+      description: 更新数据
+      parameters:
+      - description: Setting ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: model.Setting
+        in: body
+        name: setting
+        required: true
+        schema:
+          $ref: '#/definitions/model.Setting'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/def.Response-any'
+      summary: 更新数据
+      tags:
+      - Setting
+  /sys/User:
+    get:
+      description: 获取列表
+      parameters:
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: size
+        type: integer
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/def.ListResp-model_User'
+      summary: 获取列表
+      tags:
+      - User
+    post:
+      description: 创建
+      parameters:
+      - description: model.User
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/model.User'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/def.Response-int32'
+      summary: 创建
+      tags:
+      - User
+  /sys/User/:id:
+    delete:
+      consumes:
+      - application/json
+      description: 删除
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/def.Response-any'
+      security:
+      - ApiKeyAuth: []
+      summary: 删除
+      tags:
+      - User
+    get:
+      description: 获取详情
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/def.Response-model_User'
+      summary: 获取详情
+      tags:
+      - User
+    put:
+      description: 更新数据
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: model.User
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/model.User'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/def.Response-any'
+      summary: 更新数据
+      tags:
+      - User
+swagger: "2.0"

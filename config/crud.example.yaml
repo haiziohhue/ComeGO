@@ -1,0 +1,37 @@
+# 包名 默认值ComeGO
+Project: ComeGO
+# app名, app/%s/main.go
+App: api
+# mysql/postgres
+dsnType: "postgres"
+# mysql的dsn: root@localhost:3306/dbname?charset=utf8mb4&parseTime=True&loc=Local"
+dsn: "host=127.0.0.1 user=postgres password=postgres dbname=postgres port=5432 sslmode=disable TimeZone=Asia/Shanghai"
+# 生成的相关模块
+package:
+  # 模块文件名 ./app/api/internal/{handler,logic,repo}/system
+  system:
+    # 路由前缀
+    Prefix: sys
+    # 内容
+    Model:
+      # 文件名, ./app/api/internal/{handler,logic,repo}/system/user.go
+      - FileName: user
+        # swagger 里的描述
+        Desc: 用户
+        # 对应的表名, model为sql生成的 ./app/api/internal/entity/model/ 里对应模型的名字
+        Table: User
+      - FileName: role
+        Desc: 角色
+        Table: Role
+      - FileName: setting
+        Desc: 设定
+        Table: Setting
+  blog:
+    Prefix: blog
+    Model:
+      - FileName: article
+        Desc: 文章
+        Table: Article
+      - FileName: comment
+        Desc: 评论
+        Table: Comment

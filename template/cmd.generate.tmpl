@@ -1,0 +1,21 @@
+package cmd
+
+import (
+    "{{.ProjectName}}/pkg/provider"
+)
+
+var generateCfg = provider.Config{
+    AppRoot: "./app/{{.AppName}}",
+    ExcludeDirs: []string{
+    "./app/{{.AppName}}/internal/anno",
+    "gen",
+    "docs",
+    "wire",
+},
+    AnnoFullPackage: "{{.ProjectName}}/pkg/anno",
+    WirePackage:     "github.com/google/wire",
+}
+
+func GenerateProv() {
+    provider.Generate(generateCfg)
+}

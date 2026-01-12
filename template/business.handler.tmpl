@@ -1,0 +1,123 @@
+package {{.PackageName}}
+
+import (
+	"{{.ProjectName}}/app/{{.AppName}}/internal/entity/dto"
+	"{{.ProjectName}}/app/{{.AppName}}/internal/entity/model"
+	"{{.ProjectName}}/app/{{.AppName}}/internal/logic/{{.PackageName}}"
+	"{{.ProjectName}}/pkg/anno"
+	"{{.ProjectName}}/pkg/def"
+	"{{.ProjectName}}/pkg/errs"
+	"{{.ProjectName}}/pkg/wrap"
+	"context"
+
+	"github.com/gin-gonic/gin"
+	"github.com/google/wire"
+)
+
+type {{.ModuleName|title}}Ctrl struct {
+	anno.Handler
+	anno.DefaultCRUD[*model.{{.TableName|title}}]
+	Logic {{.PackageName}}.{{.ModuleName|title}}Logic
+}
+
+func (ctrl *{{.ModuleName|title}}Ctrl) Provider() wire.ProviderSet {
+	return wire.NewSet(New{{.ModuleName|title}})
+}
+
+func New{{.ModuleName|title}}(engine *gin.Engine, logic {{.PackageName}}.{{.ModuleName|title}}Logic) {{.ModuleName|title}}Ctrl {
+	Handler := anno.Handler{
+		Prefix:     "/{{.Prefix}}/{{.TableName|title}}",
+		Permission: def.PlatformAdmin,
+		Engine:     engine,
+	}
+	CRUD := anno.DefaultCRUD[*model.{{.TableName|title}}]{
+		Logic: logic,
+	}
+	ctrl := {{.ModuleName|title}}Ctrl{
+		DefaultCRUD: CRUD,
+		Handler:     Handler,
+		Logic:       logic,
+	}
+	ctrl.GET("/", ctrl.List)
+	ctrl.GET("/:id", ctrl.GetOne)
+	ctrl.POST("/", ctrl.Create)
+	ctrl.PUT("/:id", ctrl.Update)
+	ctrl.DELETE("/:id", ctrl.Remove)
+	ctrl.Register()
+	return ctrl
+}
+
+// List 列表
+//
+//	@Summary		获取列表
+//	@Description	获取列表
+//	@Tags			{{.TableName|title}}		
+//	@Param			params	query		dto.Query{{.TableName|title}}Cond	true	"查询参数"
+//	@Success		200		{object}	def.ListResp[model.{{.TableName|title}}]
+//	@Router			/{{.Prefix}}/{{.TableName|title}} [get]
+func (ctrl *{{.ModuleName|title}}Ctrl) List(c *gin.Context) {
+	var req dto.Query{{.TableName|title}}Cond
+	err := c.ShouldBind(&req)
+	if err != nil {
+		wrap.Error(c, errs.New(errs.IllegalParam))
+		return
+	}
+	list, err := ctrl.Logic.GetList(context.Background(), req)
+	if err != nil {
+		wrap.ErrorWithCode(c, errs.NotFoundData)
+		return
+	}
+	wrap.Resp(c, list)
+}
+
+// GetOne 详情
+//
+//	@Summary		获取详情
+//	@Description	获取详情
+//	@Tags			{{.TableName|title}}		
+//	@Param			id	path		string	true	"{{.TableName|title}} ID"
+//	@Success		200	{object}	def.Response[model.{{.TableName|title}}]
+//	@Router			/{{.Prefix}}/{{.TableName|title}}/:id [get]
+func (ctrl *{{.ModuleName|title}}Ctrl) GetOne(c *gin.Context) {
+	ctrl.DefaultCRUD.GetOne(c)
+}
+
+// Create 创建
+//
+//	@Summary		创建
+//	@Description	创建
+//	@Tags			{{.TableName}}
+//	@Param			{{.ModuleName}}	body		model.{{.TableName|title}}	true	"model.{{.TableName|title}}"
+//	@Success		200				{object}	def.Response[int32]
+//	@Router			/{{.Prefix}}/{{.TableName|title}} [post]
+func (ctrl *{{.ModuleName|title}}Ctrl) Create(c *gin.Context) {
+	ctrl.DefaultCRUD.Create(c)
+}
+
+// Update 更新
+//
+//	@Summary		更新数据
+//	@Description	更新数据
+//	@Tags			{{.TableName|title}}
+//	@Param			id				path		string					true	"{{.TableName|title}} ID"
+//	@Param			{{.ModuleName}}	body		model.{{.TableName|title}}	true	"model.{{.TableName|title}}"
+//	@Success		200				{object}	def.Response[any]
+//	@Router			/{{.Prefix}}/{{.TableName|title}}/:id [put]
+func (ctrl *{{.ModuleName|title}}Ctrl) Update(c *gin.Context) {
+	ctrl.DefaultCRUD.Update(c)
+}
+
+// Remove 删除
+//
+//	@Summary		删除
+//	@Description	删除
+//	@Tags			{{.TableName|title}}
+//	@Accept			json
+//	@Produce		json
+//	@Security		ApiKeyAuth
+//	@Param			id	path		string	true	"{{.TableName|title}} ID"
+//	@Success		200	{object}	def.Response[any]
+//	@Router			/{{.Prefix}}/{{.TableName|title}}/:id [delete]
+func (ctrl *{{.ModuleName|title}}Ctrl) Remove(c *gin.Context) {
+	ctrl.DefaultCRUD.Delete(c)
+}
